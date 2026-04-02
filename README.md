@@ -171,7 +171,7 @@ Use SSH (`git@github.com:…`) instead of HTTPS if you prefer.
 1. Sign in at [vercel.com](https://vercel.com) and click **Add New → Project**.
 2. **Import** your GitHub repository.
 3. **Build command:** `npm run build:vercel`  
-   (equivalent to `npx convex deploy --cmd-url-env-var-name NEXT_PUBLIC_CONVEX_URL --cmd 'npm run build'`, which deploys Convex functions and runs `next build` with the correct client URL.)
+   This runs `npx convex deploy -y` (non-interactive; required on Vercel) plus `next build`, wiring **`NEXT_PUBLIC_CONVEX_URL`** for the client. **`CONVEX_DEPLOY_KEY`** must be set on Vercel (Production) or the deploy step will fail.
 4. **Environment variables** (match your local `.env.local` where applicable):
 
    | Name | Environment | Notes |
